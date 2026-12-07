@@ -20,6 +20,12 @@ Indent-aware console output for PowerShell scripts: boxed banners, headers, a pr
 
 `TaffarelJr.ConsoleOutput` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.ConsoleOutput/0.1.0) · 19 commands · [Changelog](ConsoleOutput-Changelog)
 
+### [FileText](FileText)
+
+Reads and writes text files for scripts that rewrite text without disturbing it: the line ending a piece of text uses, the encoding a file is in from its byte order mark, a file's content, encoding and line ending together, decoded strictly so that invalid text is refused, text written back in the encoding and line ending the file already had, a token replaced in a file's content without disturbing either, and a token replaced across the contents and names under a folder.
+
+`TaffarelJr.FileText` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.FileText/0.1.0) · 6 commands · [Changelog](FileText-Changelog)
+
 ## About these pages
 
 These pages are made from each module's released package, so they describe what you install. A change merged to main shows up here at that module's next release.
