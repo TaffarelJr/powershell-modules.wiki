@@ -6,3 +6,4 @@
 
 - [ConsoleOutput](ConsoleOutput)
 - [FileText](FileText)
+- [Tally](Tally)

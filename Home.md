@@ -26,6 +26,12 @@ Reads and writes text files for scripts that rewrite text without disturbing it:
 
 `TaffarelJr.FileText` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.FileText/0.1.0) · 6 commands · [Changelog](FileText-Changelog)
 
+### [Tally](Tally)
+
+Tagged counters for PowerShell scripts: add to the count of each tag you choose, read every count as a name and a value to sort, total, show or hand to another process, or clear them.
+
+`TaffarelJr.Tally` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.Tally/0.1.0) · 3 commands · [Changelog](Tally-Changelog)
+
 ## About these pages
 
 These pages are made from each module's released package, so they describe what you install. A change merged to main shows up here at that module's next release.
