@@ -1,6 +1,6 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-<p align="center"><img src="https://raw.githubusercontent.com/TaffarelJr/powershell-modules/main/assets/icon.png" width="96" alt="powershell-modules"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TaffarelJr/powershell-modules/main/assets/icon_128.png" width="96" alt="powershell-modules"></p>
 
 Small, independently versioned PowerShell modules from the [powershell-modules](https://github.com/TaffarelJr/powershell-modules) collection, published to the [PowerShell Gallery](https://www.powershellgallery.com). Every command has a page, made from the help of its released version.
 
