@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Show-Banner` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Prints text centered inside a full box, for an announcement.
 
 ## Syntax
@@ -63,6 +61,6 @@ None. The box is written to the host.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Get-Indent](Get-Indent)
 - [Show-Header](Show-Header)

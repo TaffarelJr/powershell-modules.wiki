@@ -1,18 +1,25 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-<p align="center"><img src="https://raw.githubusercontent.com/TaffarelJr/powershell-modules/main/assets/icon_128.png" width="96" alt="powershell-modules"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/TaffarelJr/powershell-modules/main/assets/icon.svg" width="96" alt="powershell-modules"></p>
 
-Small, independently versioned PowerShell modules from the [powershell-modules](https://github.com/TaffarelJr/powershell-modules) collection, published to the [PowerShell Gallery](https://www.powershellgallery.com). Every command has a page, made from the help of its released version.
+Reusable PowerShell, kept in modules so it is written once and can be tested, which leaves a script with only a few simple calls. Each module is independently versioned and published to the [PowerShell Gallery](https://www.powershellgallery.com).
 
 ## Get started
 
-Each module installs on its own from the PowerShell Gallery, and its page says what it requires:
+Each module installs on its own, and its page says what it requires:
 
 ```powershell
 Install-PSResource -Name TaffarelJr.ConsoleOutput
 ```
 
 ## Modules
+
+```mermaid
+flowchart RL
+    m_ConsoleOutput["ConsoleOutput"]
+    m_FileText["FileText"]
+    m_Tally["Tally"]
+```
 
 ### [ConsoleOutput](ConsoleOutput)
 

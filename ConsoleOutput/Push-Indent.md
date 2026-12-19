@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Push-Indent` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Starts an indented region by adding a level to the indent.
 
 ## Syntax
@@ -37,7 +35,6 @@ Spaces added by this level: 2 unless given, the value the exported DefaultIndent
 - **Type:** `Int32`
 - **Required:** no
 - **Position:** 1
-- **Default value:** `$script:IndentWidth`
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
 
@@ -51,7 +48,7 @@ None. The indent grows; nothing is returned.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Pop-Indent](Pop-Indent)
 - [Get-Indent](Get-Indent)
 - [Get-IndentSize](Get-IndentSize)

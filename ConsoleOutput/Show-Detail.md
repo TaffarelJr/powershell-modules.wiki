@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Show-Detail` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Adds a continuation line, indented under the message above it.
 
 ## Syntax
@@ -48,6 +46,6 @@ None. The line is written to the host.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Get-Indent](Get-Indent)
 - [Show-Info](Show-Info)

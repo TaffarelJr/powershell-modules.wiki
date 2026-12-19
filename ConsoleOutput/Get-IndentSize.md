@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Get-IndentSize` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Returns the current indent as a number of spaces.
 
 ## Syntax
@@ -26,10 +24,6 @@ Pop-Indent
 
 Returns 4, the width of the one level pushed.
 
-## Parameters
-
-This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
-
 ## Inputs
 
 None.
@@ -40,6 +34,6 @@ System.Int32. The indent, in spaces.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Get-Indent](Get-Indent)
 - [Push-Indent](Push-Indent)

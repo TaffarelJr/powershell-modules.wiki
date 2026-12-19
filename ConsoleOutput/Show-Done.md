@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Show-Done` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Ends the line Show-Doing left open, with how it went.
 
 ## Syntax
@@ -56,6 +54,7 @@ Marks the outcome as unchanged rather than done, the distinction Show-Skip makes
 - **Type:** `SwitchParameter`
 - **Required:** no
 - **Position:** named
+- **Parameter sets:** `Skip`
 
 ### -Warn
 
@@ -64,6 +63,7 @@ Marks the outcome as neither a success nor a failure, such as "would create", th
 - **Type:** `SwitchParameter`
 - **Required:** no
 - **Position:** named
+- **Parameter sets:** `Warn`
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
 
@@ -77,6 +77,6 @@ None. The outcome is written to the host.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Invoke-Doing](Invoke-Doing)
 - [Show-Doing](Show-Doing)

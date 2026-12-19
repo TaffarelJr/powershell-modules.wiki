@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Reset-Indent` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Ends every indented region at once, putting the indent back to zero.
 
 ## Syntax
@@ -31,10 +29,6 @@ catch {
 
 Puts the indent back to zero before the error reaches the caller, whatever levels the failed build left behind.
 
-## Parameters
-
-This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
-
 ## Inputs
 
 None.
@@ -45,6 +39,6 @@ None. The indent becomes zero; nothing is returned.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Push-Indent](Push-Indent)
 - [Invoke-Indented](Invoke-Indented)

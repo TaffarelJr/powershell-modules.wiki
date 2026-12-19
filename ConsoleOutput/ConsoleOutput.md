@@ -2,7 +2,31 @@
 
 Indent-aware console output for PowerShell scripts: boxed banners, headers, a progress line that is opened and later ended with how it went, name and value lines and lists of them, and status lines (detail, failure, info, skip, success, and warning) with their own emoji markers and colors, printed at an indent you add and take off levels of, or run a script block one level in.
 
-Part of the [powershell-modules] collection.
+## Commands
+
+| Command | Description |
+| :--- | :--- |
+| [Get-Indent](Get-Indent) | Returns the current indent as spaces, ready to put in front of a line. |
+| [Get-IndentSize](Get-IndentSize) | Returns the current indent as a number of spaces. |
+| [Invoke-Doing](Invoke-Doing) | Announces work, runs a script block, and ends the line with how it went. |
+| [Invoke-Indented](Invoke-Indented) | Runs a script block with an indented region active, putting the indent back where it started even if the block throws. |
+| [Pop-Indent](Pop-Indent) | Ends the most recently started indented region. |
+| [Push-Indent](Push-Indent) | Starts an indented region by adding a level to the indent. |
+| [Reset-Indent](Reset-Indent) | Ends every indented region at once, putting the indent back to zero. |
+| [Show-Banner](Show-Banner) | Prints text centered inside a full box, for an announcement. |
+| [Show-Detail](Show-Detail) | Adds a continuation line, indented under the message above it. |
+| [Show-Doing](Show-Doing) | Announces what is about to be attempted, on a line left open for its outcome. |
+| [Show-Done](Show-Done) | Ends the line Show-Doing left open, with how it went. |
+| [Show-Failure](Show-Failure) | Reports that something did not succeed. |
+| [Show-Field](Show-Field) | Prints a name and its value on one line, as "Name: value". |
+| [Show-FieldList](Show-FieldList) | Prints a list, a dictionary or an object as fields, with their values lined up. |
+| [Show-Header](Show-Header) | Prints text between two rules, to introduce a section that follows. |
+| [Show-Info](Show-Info) | Reports a neutral note, neither an outcome nor a problem. |
+| [Show-Skip](Show-Skip) | Reports that something was already done, so nothing changed. |
+| [Show-Success](Show-Success) | Reports that something was done. |
+| [Show-Warning](Show-Warning) | Reports something worth attention that does not stop the run. |
+
+See the [changelog](ConsoleOutput-Changelog).
 
 ## Install
 
@@ -181,8 +205,6 @@ Invoke-Doing 'Compiling' { Start-Sleep -Milliseconds 1 }
   `Remove-Module -Force`: without it the removal fails part way and leaves the
   module listed with its commands gone.
 
-Every function ships full comment-based help - run `Get-Help <FunctionName> -Full` for its parameters and examples.
-
 ## Name collisions
 
 Another module may export a command with the same name as one of this module's, and the last one imported wins. Call it module-qualified (`TaffarelJr.ConsoleOutput\<Command>`) or import this module with `-Prefix`.
@@ -190,29 +212,3 @@ Another module may export a command with the same name as one of this module's, 
 <!-- Public URIs (alphabetical) -->
 
 [powershell-modules]: https://github.com/TaffarelJr/powershell-modules
-
-## Commands
-
-| Command | Description |
-| :--- | :--- |
-| [Get-Indent](Get-Indent) | Returns the current indent as spaces, ready to put in front of a line. |
-| [Get-IndentSize](Get-IndentSize) | Returns the current indent as a number of spaces. |
-| [Invoke-Doing](Invoke-Doing) | Announces work, runs a script block, and ends the line with how it went. |
-| [Invoke-Indented](Invoke-Indented) | Runs a script block with an indented region active, putting the indent back where it started even if the block throws. |
-| [Pop-Indent](Pop-Indent) | Ends the most recently started indented region. |
-| [Push-Indent](Push-Indent) | Starts an indented region by adding a level to the indent. |
-| [Reset-Indent](Reset-Indent) | Ends every indented region at once, putting the indent back to zero. |
-| [Show-Banner](Show-Banner) | Prints text centered inside a full box, for an announcement. |
-| [Show-Detail](Show-Detail) | Adds a continuation line, indented under the message above it. |
-| [Show-Doing](Show-Doing) | Announces what is about to be attempted, on a line left open for its outcome. |
-| [Show-Done](Show-Done) | Ends the line Show-Doing left open, with how it went. |
-| [Show-Failure](Show-Failure) | Reports that something did not succeed. |
-| [Show-Field](Show-Field) | Prints a name and its value on one line, as "Name: value". |
-| [Show-FieldList](Show-FieldList) | Prints a list, a dictionary or an object as fields, with their values lined up. |
-| [Show-Header](Show-Header) | Prints text between two rules, to introduce a section that follows. |
-| [Show-Info](Show-Info) | Reports a neutral note, neither an outcome nor a problem. |
-| [Show-Skip](Show-Skip) | Reports that something was already done, so nothing changed. |
-| [Show-Success](Show-Success) | Reports that something was done. |
-| [Show-Warning](Show-Warning) | Reports something worth attention that does not stop the run. |
-
-See the [changelog](ConsoleOutput-Changelog).

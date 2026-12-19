@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Invoke-Doing` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Announces work, runs a script block, and ends the line with how it went.
 
 ## Syntax
@@ -66,6 +64,6 @@ System.Object. What the script block writes, one item at a time. Nothing comes o
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Show-Doing](Show-Doing)
 - [Show-Done](Show-Done)

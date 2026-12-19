@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Show-Field` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Prints a name and its value on one line, as "Name: value".
 
 ## Syntax
@@ -42,6 +40,7 @@ The name to print. It is also read from a Key property, which is what the entrie
 - **Type:** `String`
 - **Required:** yes
 - **Position:** 1
+- **Aliases:** `-Key`
 - **Accepts pipeline input:** yes (ByPropertyName)
 
 ### -Value
@@ -74,6 +73,6 @@ None. The line is written to the host.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Get-Indent](Get-Indent)
 - [Show-Info](Show-Info)

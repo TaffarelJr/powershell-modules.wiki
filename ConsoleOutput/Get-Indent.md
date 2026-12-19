@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Get-Indent` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Returns the current indent as spaces, ready to put in front of a line.
 
 ## Syntax
@@ -26,10 +24,6 @@ Pop-Indent
 
 Prints the line two spaces in, then takes the level off again.
 
-## Parameters
-
-This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
-
 ## Inputs
 
 None.
@@ -40,6 +34,6 @@ System.String. The indent, as spaces.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Get-IndentSize](Get-IndentSize)
 - [Push-Indent](Push-Indent)

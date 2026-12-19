@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Show-Doing` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Announces what is about to be attempted, on a line left open for its outcome.
 
 ## Syntax
@@ -52,7 +50,7 @@ None. The line is written to the host, left open.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Get-Indent](Get-Indent)
 - [Invoke-Doing](Invoke-Doing)
 - [Show-Done](Show-Done)

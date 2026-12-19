@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Invoke-Indented` is a command in the [TaffarelJr.ConsoleOutput](ConsoleOutput) module.
-
 Runs a script block with an indented region active, putting the indent back where it started even if the block throws.
 
 ## Syntax
@@ -49,7 +47,6 @@ Spaces added for the duration of the script block. See Push-Indent.
 - **Type:** `Int32`
 - **Required:** no
 - **Position:** 2
-- **Default value:** `$script:IndentWidth`
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
 
@@ -63,6 +60,6 @@ System.Object. Whatever the script block writes, one item at a time.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.ConsoleOutput/README.md)
+- [ConsoleOutput](ConsoleOutput)
 - [Push-Indent](Push-Indent)
 - [Pop-Indent](Pop-Indent)
