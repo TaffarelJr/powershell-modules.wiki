@@ -10,7 +10,7 @@ Read-TextFile [-Path] <string> [-Encoding <Encoding>] [<CommonParameters>]
 
 ## Description
 
-The file is decoded strictly. Text that is not valid in its encoding - a Windows-1252 file read as UTF-8, say, or a UTF-8 one read with -Encoding ASCII - throws rather than coming back with replacement characters, which a rewrite would then make permanent.
+The whole file is read once, and decoded strictly. Text that is not valid in its encoding - a Windows-1252 file read as UTF-8, say, or a UTF-8 one read with -Encoding ASCII - throws, naming the file, rather than coming back with replacement characters, which a rewrite would then make permanent.
 
 A file that cannot be read - missing, a folder, not on the file system, or not valid in its encoding - is a terminating error, and in a pipeline it stops the pipeline.
 
@@ -37,7 +37,7 @@ Reads a Windows-1252 file, which has no byte order mark to read, as Windows-1252
 
 ### -Path
 
-The file to read. A relative path is relative to PowerShell's current location. Path strings can be piped in, and so can files from Get-ChildItem (by their FullName or PSPath) and Resolve-Path output (by its Path).
+The file to read. A relative path is relative to PowerShell's current location.
 
 - **Type:** `String`
 - **Required:** yes
@@ -57,11 +57,11 @@ This command supports the [common parameters](https://learn.microsoft.com/en-us/
 
 ## Inputs
 
-System.String. The path of a file; or any object with a FullName, PSPath, or Path property, such as the files Get-ChildItem returns.
+System.String. The path of a file; or any object with a FullName, PSPath, or Path property, such as the files Get-ChildItem returns and the output of Resolve-Path.
 
 ## Outputs
 
-System.Management.Automation.PSCustomObject. One per file, with Content, Encoding, and LineEnding.
+System.Management.Automation.PSCustomObject. One per file, with Content, Encoding, and LineEnding. Content is without the byte order mark, so what is read can be put back the way it was read. Encoding has the byte order mark the file had, and none for a file with no mark.
 
 ## Related links
 

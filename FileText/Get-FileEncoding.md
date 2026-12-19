@@ -10,7 +10,7 @@ Get-FileEncoding [-Path] <string> [<CommonParameters>]
 
 ## Description
 
-Rewriting a file through PowerShell's own defaults is lossy: Set-Content writes UTF-8 without a BOM, so a file that had one loses it, and a UTF-16 file is silently transcoded. Reading the mark and handing it back keeps a content edit to just the content. UTF-8, UTF-16, and UTF-32 marks are recognized, in both byte orders where there is a choice.
+Reads the byte order mark a file starts with, and only that: the first four bytes, so a large file costs no more than a small one. Handing the encoding back to a rewrite keeps a content edit to just the content. UTF-8, UTF-16, and UTF-32 marks are recognized, in both byte orders where there is a choice.
 
 UTF-8 without a BOM is the fallback, which is also what .NET assumes when it decodes. A file in a legacy encoding such as Windows-1252 has no mark to read, so it is reported as UTF-8 too, and the encoding returned throws when it is asked to decode that file.
 
@@ -40,7 +40,7 @@ Returns the encoding of every C\# file under the current folder, one per file, i
 
 ### -Path
 
-The file to inspect. A relative path is relative to PowerShell's current location. Path strings can be piped in, and so can files from Get-ChildItem (by their FullName or PSPath) and Resolve-Path output (by its Path).
+The file to inspect. A relative path is relative to PowerShell's current location.
 
 - **Type:** `String`
 - **Required:** yes
@@ -52,7 +52,7 @@ This command supports the [common parameters](https://learn.microsoft.com/en-us/
 
 ## Inputs
 
-System.String. The path of a file; or any object with a FullName, PSPath, or Path property, such as the files Get-ChildItem returns.
+System.String. The path of a file; or any object with a FullName, PSPath, or Path property, such as the files Get-ChildItem returns and the output of Resolve-Path.
 
 ## Outputs
 
