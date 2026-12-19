@@ -2,7 +2,15 @@
 
 Tagged counters for PowerShell scripts: add to the count of each tag you choose, read every count as a name and a value to sort, total, show, or hand to another process, or clear them.
 
-Part of the [powershell-modules] collection.
+## Commands
+
+| Command | Description |
+| :--- | :--- |
+| [Add-Tally](Add-Tally) | Adds to the count of each tag you give, or merges counts in. |
+| [Clear-Tally](Clear-Tally) | Clears the count of each tag you give, or every count. |
+| [Get-Tally](Get-Tally) | Returns the count of each tag as a name and a value. |
+
+See the [changelog](Tally-Changelog).
 
 ## Install
 
@@ -102,8 +110,6 @@ $json | ConvertFrom-Json | Add-Tally
 - `Get-Tally | ConvertTo-Json` writes an object, not an array, for one counter,
   and `ConvertFrom-Json | Add-Tally` reads either.
 
-Every function ships full comment-based help - run `Get-Help <FunctionName> -Full` for its parameters and examples.
-
 ## Name collisions
 
 Another module may export a command with the same name as one of this module's, and the last one imported wins. Call it module-qualified (`TaffarelJr.Tally\<Command>`) or import this module with `-Prefix`.
@@ -111,13 +117,3 @@ Another module may export a command with the same name as one of this module's, 
 <!-- Public URIs (alphabetical) -->
 
 [powershell-modules]: https://github.com/TaffarelJr/powershell-modules
-
-## Commands
-
-| Command | Description |
-| :--- | :--- |
-| [Add-Tally](Add-Tally) | Adds to the count of each tag you give, or merges counts in. |
-| [Clear-Tally](Clear-Tally) | Clears the count of each tag you give, or every count. |
-| [Get-Tally](Get-Tally) | Returns the count of each tag as a name and a value. |
-
-See the [changelog](Tally-Changelog).

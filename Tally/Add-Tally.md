@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Add-Tally` is a command in the [TaffarelJr.Tally](Tally) module.
-
 Adds to the count of each tag you give, or merges counts in.
 
 ## Syntax
@@ -62,6 +60,7 @@ How much to add, as a whole number. Defaults to 1. A negative amount takes away.
 - **Type:** `Int64`
 - **Required:** no
 - **Position:** 1
+- **Parameter sets:** `Event`
 - **Default value:** `1`
 
 ### -Tag
@@ -71,6 +70,8 @@ The tags to add under: one line each, with no space at either end. A null, empty
 - **Type:** `String[]`
 - **Required:** no
 - **Position:** 2
+- **Aliases:** `-Tags`
+- **Parameter sets:** `Event`
 
 ### -Counts
 
@@ -79,6 +80,7 @@ The counts to merge in: a dictionary of counts, a pair, or several pairs. Cannot
 - **Type:** `Object`
 - **Required:** yes
 - **Position:** named
+- **Parameter sets:** `Merge`
 - **Accepts pipeline input:** yes (ByValue)
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
@@ -93,6 +95,6 @@ None. The counts are kept; nothing is written.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.Tally/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.Tally/README.md)
+- [Tally](Tally)
 - [Get-Tally](Get-Tally)
 - [Clear-Tally](Clear-Tally)

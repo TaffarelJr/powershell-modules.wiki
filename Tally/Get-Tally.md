@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Get-Tally` is a command in the [TaffarelJr.Tally](Tally) module.
-
 Returns the count of each tag as a name and a value.
 
 ## Syntax
@@ -47,6 +45,7 @@ The tags to read. A null, empty or blank tag is refused rather than taken to mea
 - **Type:** `String[]`
 - **Required:** no
 - **Position:** 1
+- **Aliases:** `-Tags`
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
 
@@ -60,6 +59,6 @@ System.Management.Automation.PSCustomObject. One for each counter, with a Name a
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.Tally/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.Tally/README.md)
+- [Tally](Tally)
 - [Add-Tally](Add-Tally)
 - [Clear-Tally](Clear-Tally)

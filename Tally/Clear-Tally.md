@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Clear-Tally` is a command in the [TaffarelJr.Tally](Tally) module.
-
 Clears the count of each tag you give, or every count.
 
 ## Syntax
@@ -41,6 +39,7 @@ The tags to clear. A null, empty or blank tag is refused rather than taken to me
 - **Type:** `String[]`
 - **Required:** no
 - **Position:** 1
+- **Aliases:** `-Tags`
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
 
@@ -54,6 +53,6 @@ None. The counts are cleared; nothing is written.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.Tally/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.Tally/README.md)
+- [Tally](Tally)
 - [Add-Tally](Add-Tally)
 - [Get-Tally](Get-Tally)
