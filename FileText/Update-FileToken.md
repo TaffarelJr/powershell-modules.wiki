@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Update-FileToken` is a command in the [TaffarelJr.FileText](FileText) module.
-
 Replaces a token in one file's content, keeping its encoding and line ending.
 
 ## Syntax
@@ -52,6 +50,7 @@ The file to update. A relative path is relative to PowerShell's current location
 - **Type:** `String`
 - **Required:** yes
 - **Position:** 1
+- **Aliases:** `-FullName`, `-PSPath`
 - **Accepts pipeline input:** yes (ByValue, ByPropertyName)
 
 ### -From
@@ -98,5 +97,5 @@ System.Boolean. Whether the file was rewritten, one per file. Nothing under -Wha
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md)
+- [FileText](FileText)
 - [Write-TextFile](Write-TextFile)

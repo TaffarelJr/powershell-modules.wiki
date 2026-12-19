@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Get-LineEnding` is a command in the [TaffarelJr.FileText](FileText) module.
-
 Returns the line ending already used in a piece of text.
 
 ## Syntax
@@ -46,5 +44,5 @@ System.String. The line ending: CRLF or LF, or this process's own default when t
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md)
+- [FileText](FileText)
 - [Get-FileEncoding](Get-FileEncoding)

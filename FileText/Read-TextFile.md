@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Read-TextFile` is a command in the [TaffarelJr.FileText](FileText) module.
-
 Reads a text file's content, encoding, and line ending, so a rewrite can preserve all three.
 
 ## Syntax
@@ -44,6 +42,7 @@ The file to read. A relative path is relative to PowerShell's current location. 
 - **Type:** `String`
 - **Required:** yes
 - **Position:** 1
+- **Aliases:** `-FullName`, `-PSPath`
 - **Accepts pipeline input:** yes (ByValue, ByPropertyName)
 
 ### -Encoding
@@ -66,6 +65,6 @@ System.Management.Automation.PSCustomObject. One per file, with Content, Encodin
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md)
+- [FileText](FileText)
 - [Get-FileEncoding](Get-FileEncoding)
 - [Get-LineEnding](Get-LineEnding)

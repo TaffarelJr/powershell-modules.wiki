@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Rename-Token` is a command in the [TaffarelJr.FileText](FileText) module.
-
 Replaces a placeholder token in file content, file names, and folder names.
 
 ## Syntax
@@ -153,5 +151,5 @@ System.Management.Automation.PSCustomObject. FilesEdited, PathsRenamed, and Warn
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md)
+- [FileText](FileText)
 - [Update-FileToken](Update-FileToken)

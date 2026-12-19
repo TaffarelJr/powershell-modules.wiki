@@ -2,7 +2,18 @@
 
 Reads and writes text files, for scripts that rewrite text without disturbing it: the line ending a piece of text uses, the encoding a file is in, from its byte order mark, a file's content, encoding, and line ending together, text written back the way the file already was, a token replaced in a file's content, and a token replaced across a folder's contents and names.
 
-Part of the [powershell-modules] collection.
+## Commands
+
+| Command | Description |
+| :--- | :--- |
+| [Get-FileEncoding](Get-FileEncoding) | Returns the encoding a file is written in, from the byte order mark it currently starts with. |
+| [Get-LineEnding](Get-LineEnding) | Returns the line ending already used in a piece of text. |
+| [Read-TextFile](Read-TextFile) | Reads a text file's content, encoding, and line ending, so a rewrite can preserve all three. |
+| [Rename-Token](Rename-Token) | Replaces a placeholder token in file content, file names, and folder names. |
+| [Update-FileToken](Update-FileToken) | Replaces a token in one file's content, keeping its encoding and line ending. |
+| [Write-TextFile](Write-TextFile) | Writes text back with the encoding the file already had, and with -Line its CRLF or LF line ending too. |
+
+See the [changelog](FileText-Changelog).
 
 ## Install
 
@@ -191,8 +202,6 @@ It skips `.git`, `bin`, `node_modules`, and `obj` unless `-Exclude` says otherwi
   such as `Env:` or `Variable:`, is refused.
 - A bare CR, the classic Mac OS ending, is not counted by `Get-LineEnding`.
 
-Every function ships full comment-based help - run `Get-Help <FunctionName> -Full` for its parameters and examples.
-
 ## Name collisions
 
 Another module may export a command with the same name as one of this module's, and the last one imported wins. Call it module-qualified (`TaffarelJr.FileText\<Command>`) or import this module with `-Prefix`.
@@ -200,16 +209,3 @@ Another module may export a command with the same name as one of this module's, 
 <!-- Public URIs (alphabetical) -->
 
 [powershell-modules]: https://github.com/TaffarelJr/powershell-modules
-
-## Commands
-
-| Command | Description |
-| :--- | :--- |
-| [Get-FileEncoding](Get-FileEncoding) | Returns the encoding a file is written in, from the byte order mark it currently starts with. |
-| [Get-LineEnding](Get-LineEnding) | Returns the line ending already used in a piece of text. |
-| [Read-TextFile](Read-TextFile) | Reads a text file's content, encoding, and line ending, so a rewrite can preserve all three. |
-| [Rename-Token](Rename-Token) | Replaces a placeholder token in file content, file names, and folder names. |
-| [Update-FileToken](Update-FileToken) | Replaces a token in one file's content, keeping its encoding and line ending. |
-| [Write-TextFile](Write-TextFile) | Writes text back with the encoding the file already had, and with -Line its CRLF or LF line ending too. |
-
-See the [changelog](FileText-Changelog).

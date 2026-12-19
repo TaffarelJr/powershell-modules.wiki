@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Write-TextFile` is a command in the [TaffarelJr.FileText](FileText) module.
-
 Writes text back with the encoding the file already had, and with -Line its CRLF or LF line ending too.
 
 ## Syntax
@@ -74,6 +72,8 @@ Joined with the resolved line ending and given exactly one trailing one. A line 
 - **Type:** `String[]`
 - **Required:** yes
 - **Position:** named
+- **Aliases:** `-Lines`
+- **Parameter sets:** `Lines`
 
 ### -Content
 
@@ -82,6 +82,7 @@ Written exactly as given, line endings included: only the encoding is matched, n
 - **Type:** `String`
 - **Required:** yes
 - **Position:** named
+- **Parameter sets:** `Content`
 
 ### -LikeFilePath
 
@@ -135,7 +136,7 @@ None. The text is written to the file.
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md)
+- [FileText](FileText)
 - [Read-TextFile](Read-TextFile)
 - [Get-FileEncoding](Get-FileEncoding)
 - [Get-LineEnding](Get-LineEnding)

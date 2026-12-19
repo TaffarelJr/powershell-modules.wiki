@@ -1,7 +1,5 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-`Get-FileEncoding` is a command in the [TaffarelJr.FileText](FileText) module.
-
 Returns the encoding a file is written in, from the byte order mark it currently starts with.
 
 ## Syntax
@@ -47,6 +45,7 @@ The file to inspect. A relative path is relative to PowerShell's current locatio
 - **Type:** `String`
 - **Required:** yes
 - **Position:** 1
+- **Aliases:** `-FullName`, `-PSPath`
 - **Accepts pipeline input:** yes (ByValue, ByPropertyName)
 
 This command supports the [common parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters).
@@ -61,5 +60,5 @@ System.Text.Encoding. The encoding, which throws on text it cannot map instead o
 
 ## Related links
 
-- [https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md](https://github.com/TaffarelJr/powershell-modules/blob/main/src/TaffarelJr.FileText/README.md)
+- [FileText](FileText)
 - [Get-LineEnding](Get-LineEnding)
