@@ -12,7 +12,7 @@ Show-Doing [-Text] <string> [<CommonParameters>]
 
 Writes the text in cyan, behind a play marker and followed by " ...", at the current indent, and leaves the line open. Pair it with Show-Done, which ends the line with how it went. If a line was left open, it is ended first.
 
-Any other command from this module that writes a line ends the open line first, so its text does not run on to the end of it. Output from anywhere else, such as the built-in Write-Warning, a native command or pipeline output reaching the host, does not: close the line with Show-Done before any of that.
+Any other command from this module that writes a line ends the open line first, so its text does not run on to the end of it. The one exception is the warning Pop-Indent writes when there is nothing to pop. Output from anywhere else, such as the built-in Write-Warning, a native command or pipeline output reaching the host, does not end it either: close the line with Show-Done before any of that.
 
 Under -InformationAction Ignore nothing is written, so no line is left open.
 

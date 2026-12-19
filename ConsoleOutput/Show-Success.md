@@ -10,7 +10,7 @@ Show-Success [-Text] <string> [<CommonParameters>]
 
 ## Description
 
-Writes the text in green, behind a check mark, at the current indent. If a line was left open, it is ended first.
+Writes the text in green, behind a check mark, at the current indent.
 
 ## Examples
 

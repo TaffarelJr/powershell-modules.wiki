@@ -12,7 +12,7 @@ Show-Failure [-Text] <string> [<CommonParameters>]
 
 Writes the text in red, behind a cross, at the current indent.
 
-Prints a single formatted message; it does not render an ErrorRecord. A terminating error is better served by a plain throw and PowerShell's own error display. This is for a "this one thing failed" line alongside Show-Skip and Show-Success. If a line was left open, it is ended first.
+Prints a single formatted message; it does not render an ErrorRecord. A terminating error is better served by a plain throw and PowerShell's own error display. This is for a "this one thing failed" line alongside Show-Skip and Show-Success.
 
 ## Examples
 

@@ -23,9 +23,9 @@ flowchart RL
 
 ### [ConsoleOutput](ConsoleOutput)
 
-Indent-aware console output for PowerShell scripts: boxed banners, headers, a progress line that is opened and later ended with how it went, name and value lines and lists of them, and status lines (detail, failure, info, skip, success and warning) with their own emoji markers and colors, printed at an indent you add and take off levels of, or run a script block one level in.
+Indent-aware console output for PowerShell scripts: banners, headers, name and value lines, progress lines that end with how it went, and status lines such as failure, success and warning.
 
-`TaffarelJr.ConsoleOutput` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.ConsoleOutput/0.1.0) · 19 commands · [Changelog](ConsoleOutput-Changelog)
+`TaffarelJr.ConsoleOutput` · [0.1.1](https://www.powershellgallery.com/packages/TaffarelJr.ConsoleOutput/0.1.1) · 19 commands · [Changelog](ConsoleOutput-Changelog)
 
 ### [FileText](FileText)
 

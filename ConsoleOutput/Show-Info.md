@@ -10,7 +10,7 @@ Show-Info [-Text] <string> [<CommonParameters>]
 
 ## Description
 
-Writes the text in gray, behind an information marker, at the current indent. If a line was left open, it is ended first.
+Writes the text in gray, behind an information marker, at the current indent.
 
 ## Examples
 

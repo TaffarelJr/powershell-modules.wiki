@@ -10,7 +10,7 @@ Show-Detail [-Text] <string> [<CommonParameters>]
 
 ## Description
 
-Writes the text in dark gray, with no marker of its own, three spaces in from the current indent. Meant to sit under the text of a Show-Failure or Show-Success line. If a line was left open, it is ended first.
+Writes the text in dark gray, with no marker of its own, three spaces in from the current indent. Meant to sit under the text of a Show-Failure or Show-Success line.
 
 ## Examples
 

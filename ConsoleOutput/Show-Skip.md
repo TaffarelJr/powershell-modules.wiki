@@ -10,7 +10,7 @@ Show-Skip [-Text] <string> [<CommonParameters>]
 
 ## Description
 
-Writes the text in dark gray, behind a skip marker, at the current indent. If a line was left open, it is ended first.
+Writes the text in dark gray, behind a skip marker, at the current indent.
 
 ## Examples
 

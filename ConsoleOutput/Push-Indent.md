@@ -30,7 +30,7 @@ Returns 6, the two levels together, then takes each level off again.
 
 ### -Width
 
-Spaces added by this level: 2 unless given, the value the exported DefaultIndentWidth shows. Pop-Indent removes exactly this value, so nested levels can each use a different width safely.
+Spaces added by this level, 0 or more: 2 unless given, the value the exported DefaultIndentWidth shows. Pop-Indent removes exactly this value, so nested levels can each use a different width safely.
 
 - **Type:** `Int32`
 - **Required:** no

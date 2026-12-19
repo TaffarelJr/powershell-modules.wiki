@@ -20,6 +20,7 @@ Takes off every level Push-Indent or Invoke-Indented added and not yet taken off
 try {
     Push-Indent
     Invoke-Build
+    Pop-Indent
 }
 catch {
     Reset-Indent
@@ -27,7 +28,7 @@ catch {
 }
 ```
 
-Puts the indent back to zero before the error reaches the caller, whatever levels the failed build left behind.
+Takes the level off when the build succeeds. When it fails, puts the indent back to zero before the error reaches the caller, whatever levels the failed build left behind.
 
 ## Inputs
 
