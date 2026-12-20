@@ -6,5 +6,6 @@
 
 - [ConsoleOutput](ConsoleOutput)
 - [FileText](FileText)
+- [ProcessInvocation](ProcessInvocation)
 - [Tally](Tally)
 - [TestKit](TestKit)

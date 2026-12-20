@@ -18,6 +18,7 @@ Install-PSResource -Name TaffarelJr.ConsoleOutput
 flowchart RL
     m_ConsoleOutput["ConsoleOutput"]
     m_FileText["FileText"]
+    m_ProcessInvocation["ProcessInvocation"]
     m_Tally["Tally"]
     m_TestKit["TestKit"]
 ```
@@ -33,6 +34,12 @@ Indent-aware console output for PowerShell scripts: banners, headers, name and v
 Reads a text file with its encoding and line ending, and writes text back in the encoding the file already had. Replaces a token in one file, or in the contents and names under a folder.
 
 `TaffarelJr.FileText` · [0.1.1](https://www.powershellgallery.com/packages/TaffarelJr.FileText/0.1.1) · 6 commands · [Changelog](FileText-Changelog)
+
+### [ProcessInvocation](ProcessInvocation)
+
+Runs external commands such as git with their output captured, optionally with an environment of their own and a time limit, throwing a clear error when one fails or returning the outcome instead, and hides URL credentials and secret values in what a message could leak.
+
+`TaffarelJr.ProcessInvocation` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.ProcessInvocation/0.1.0) · 4 commands · [Changelog](ProcessInvocation-Changelog)
 
 ### [Tally](Tally)
 
