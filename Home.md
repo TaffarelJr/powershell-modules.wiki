@@ -19,6 +19,7 @@ flowchart RL
     m_ConsoleOutput["ConsoleOutput"]
     m_FileText["FileText"]
     m_Tally["Tally"]
+    m_TestKit["TestKit"]
 ```
 
 ### [ConsoleOutput](ConsoleOutput)
@@ -38,6 +39,12 @@ Reads a text file with its encoding and line ending, and writes text back in the
 Tagged counters for PowerShell scripts: add to the count of each tag you choose, read every count as a name and a value to sort, total, show or hand to another process, or clear them.
 
 `TaffarelJr.Tally` · [0.2.0](https://www.powershellgallery.com/packages/TaffarelJr.Tally/0.2.0) · 3 commands · [Changelog](Tally-Changelog)
+
+### [TestKit](TestKit)
+
+A small test kit for PowerShell test files written as plain scripts rather than Pester blocks: assertions that are counted and printed, a pass and fail count that becomes the file's exit code, and a way to skip a file on purpose.
+
+`TaffarelJr.TestKit` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.TestKit/0.1.0) · 9 commands · [Changelog](TestKit-Changelog)
 
 ## About these pages
 

@@ -1,0 +1,199 @@
+<!-- Generated from the module when a release is published. Do not edit. -->
+
+A small test kit for PowerShell test files that are plain scripts, not Pester blocks. A test file imports the module, makes its assertions, and ends with `exit (Complete-TestRun)`, so the file reports through its exit code and through the count it prints last. The kit is not Pester and needs none.
+
+## Commands
+
+| Command | Description |
+| :--- | :--- |
+| [Assert-Equal](Assert-Equal) | Asserts two values are equal, printing both on failure. |
+| [Assert-That](Assert-That) | Records one pass or fail case against a boolean condition. |
+| [Assert-Throws](Assert-Throws) | Asserts a script block throws, and optionally what it throws. |
+| [Complete-TestRun](Complete-TestRun) | Prints the pass and fail count and returns the exit code for the file. |
+| [Get-HostOutput](Get-HostOutput) | Runs a script block and returns what it printed with Write-Host or Write-Information, one line for each call. |
+| [Get-WarningOutput](Get-WarningOutput) | Runs a script block and returns the text of each warning it wrote, one line for each warning. |
+| [Get-WhatIfOutput](Get-WhatIfOutput) | Runs a script block and returns what it wrote to the pipeline and the 'What if:' lines it printed, apart. |
+| [Skip-TestRun](Skip-TestRun) | Prints why a test file is not running here and returns the exit code for it; end the file with exit (Skip-TestRun -Reason ...). |
+| [Use-SplitLocation](Use-SplitLocation) | Runs a script block with PowerShell's location in one folder and the process's working directory in another, then puts both back. |
+
+See the [changelog](TestKit-Changelog).
+
+## Install
+
+```powershell
+Install-PSResource -Name TaffarelJr.TestKit
+```
+
+Requires PowerShell 7.6 or later.
+
+## Usage
+
+```powershell
+Import-Module TaffarelJr.TestKit
+
+$exists = Test-Path -LiteralPath $path
+Assert-That -Condition $exists -Message 'The file was created'
+Assert-That -Condition ($items.Count -gt 0) -Message 'There is at least one item'
+Assert-Equal -Expected 4 -Actual (2 + 2) -Message '2 + 2 is 4'
+Assert-Throws -ScriptBlock { Get-Thing -Name '' } `
+    -MessageLike '*Name*' -Message 'A blank name is refused'
+
+$lines = @(Get-HostOutput { Show-Thing })
+Assert-Equal -Expected @('Thing') -Actual $lines -Message 'It prints the thing'
+
+exit (Complete-TestRun)
+```
+
+Each case prints a line, `  ok - <message>` for a pass and `  FAIL - <message> [Get-Thing.Tests.ps1:12]` for a failure, with the file and line the assertion was made from. The file ends with the count, such as `1 passed, 1 failed`, and its exit code is the number of failures, at most 255.
+
+`Assert-Equal` says what it saw when a case fails, with both values written as compact JSON:
+
+```text
+  FAIL - Case counts (expected "Abc", got "abc") [Get-Thing.Tests.ps1:12]
+```
+
+## Good to know
+
+- The kit requires no other module.
+  It keeps its own count and prints its own lines,
+  though `TaffarelJr.Tally` counts and `TaffarelJr.ConsoleOutput` prints.
+  That is deliberate, and not for speed:
+  a kit that has to be trusted to report a failure
+  cannot depend on code that its own tests check.
+  A test of Tally imports the Tally under test
+  beside the copy the kit would have required,
+  and the two would share one set of counts,
+  so a fault in `Add-Tally` could lose a failure and report a pass.
+  A program that runs test files is a process of its own,
+  and can use those modules to show and total their results.
+- `Assert-That` takes only `$true` or `$false`, as a comparison gives.
+  A number, a string, or an object is refused with an error
+  and is not counted as a case,
+  since it would pass whenever it is not zero or empty.
+  Write the comparison out: `$items.Count -gt 0`.
+- `Assert-Equal` is strict, where PowerShell's own `-eq` is forgiving.
+  `'Abc'` is not `'abc'`, and a string with a stray byte order mark
+  is not the same string without it.
+  A string never equals a number or a boolean,
+  `0` is not `''`, and `$null` equals only `$null`.
+  An array equals only an array with equal elements in the same order.
+  Dictionary keys and object property names compare case-sensitively,
+  and their values compare the same way, however deeply they nest.
+  A value that contains itself is compared once, so the comparison ends.
+- `Assert-Equal` compares numbers of different types by value, exactly:
+  `1` equals `[long]1` and `[double]1`,
+  a `[long]` past 2^53 is not the `[double]` next to it,
+  and `NaN` equals `NaN`.
+  A `[decimal]` equals a floating-point number only when it is the nearest one,
+  so `[decimal]0.3` equals `0.3` but not `0.1 + 0.2`.
+  The numbers are the built-in integer and floating-point types and decimal;
+  any other numeric type, such as `[BigInteger]`,
+  compares by type and `Equals`.
+- Both `-Expected` and `-Actual` are required, even when one is `$null`,
+  so a forgotten `-Actual` cannot pass by accident.
+- A failed `Assert-Equal` shows a string, a number, a boolean, a list,
+  a dictionary, or an object as compact JSON,
+  for four levels of nesting, with anything deeper written as its type name.
+  JSON keeps `"a b"` apart from `"a","b"`, `null` from `""`, and `1` from `"1"`.
+  A date shows to the tick, an XML node as its markup,
+  and any other object as its type name and its text, such as `[Process]`.
+  The text is cut after 240 characters and ended with `...`.
+  It shows no difference between two numbers of different types
+  with the same digits, such as a `[float]` and a `[double]` `0.1`,
+  so a failure of that kind reads `expected 0.1, got 0.1`.
+- An object held inside a list or a dictionary is written property by property,
+  so a failure that shows a process or an assembly inside a container
+  can take a few seconds.
+- `Assert-Throws` passes when the block throws.
+  Give it `-MessageLike` or `-ExceptionType`:
+  with neither, any error counts, including a typo in a command name.
+- An error the block writes without throwing counts as a throw,
+  so a function that reports a failure with `Write-Error`
+  is caught the same way as one that throws.
+  The block runs with `$ErrorActionPreference` set to `Stop`,
+  in the caller's scope and globally, and both are put back afterwards.
+  An `-ErrorAction SilentlyContinue` written inside the block is not overridden,
+  so an error it hides is not seen.
+- `-MessageLike` takes wildcard patterns, as `-like` does:
+  ignoring case, whatever the culture,
+  with `*`, `?`, and `[ ]` as wildcards.
+  Escape literal text with `[WildcardPattern]::Escape()`,
+  since `*[brackets]*` matches `brackets` with no brackets in it.
+  Several patterns must each match.
+- `-MessageLike` and `-ExceptionType` look at the exception that was thrown
+  and every exception inside it,
+  since PowerShell wraps a .NET method's exception in another,
+  and an `AggregateException` holds several.
+  A failure names the exceptions it found and the message it saw.
+- A value the block returns is discarded.
+- `Get-HostOutput` runs a block and returns what it printed with `Write-Host`
+  or `Write-Information`, one string for each call.
+  `Get-WarningOutput` does the same for `Write-Warning`.
+  Values the block returns are dropped,
+  and wrapping the call in `@()` gives an array for none or for one line.
+  `$InformationPreference` or `$WarningPreference` is set to `Continue`
+  while the block runs, in the caller's scope and globally,
+  so a caller that had set `Ignore` or `SilentlyContinue`
+  does not make a check that nothing was printed pass for nothing.
+  An error the block throws or writes ends the call with that error.
+- `Get-WhatIfOutput` runs a block, normally one call given `-WhatIf`,
+  and returns an object with `Output`, what the block wrote to the pipeline,
+  and `Messages`, each `What if:` line it printed, both arrays.
+  `ShouldProcess` prints that line to the host on no stream a redirection catches,
+  so the block runs under a transcript of its own, in a temporary file
+  that is deleted afterwards, also when the block throws.
+  A line counts when it starts with `What if: ` in that exact case,
+  whoever printed it.
+  A message about an operation on a target that holds line breaks
+  is one message, with its lines joined by a line feed.
+  `-CaptureError` returns what the block threw as `Error`
+  instead of ending the call with it.
+- `Use-SplitLocation` runs a block with PowerShell's location in one folder
+  and the process's working directory in another,
+  and puts both back, also when the block throws.
+  `Set-Location` moves only PowerShell's location,
+  and .NET resolves a relative path against the process's directory,
+  so a function that hands `.\f.txt` to .NET reads the wrong file
+  while PowerShell's own commands find the right one.
+  The block runs in the caller's scope, so a variable it assigns is the caller's.
+  The process folder must be a folder on disk.
+- A failed case is counted and printed, not thrown,
+  so the cases after it still run.
+- The exit code stops at 255
+  because an exit status holds only eight bits:
+  256 failures would otherwise exit as success.
+- A file with no assertions fails, with exit code 1,
+  since it looks the same as a bug that skipped them all.
+  A file that is not running here ends with
+  `exit (Skip-TestRun -Reason '...')`,
+  which prints `skipped - <reason>` and a count of zero, and exits 0.
+  A file that checks by throwing instead of asserting ends with
+  `exit (Complete-TestRun -AllowEmpty)`,
+  which prints `allowed empty - checks run by other means`
+  just before its count.
+- `Skip-TestRun` only returns the code,
+  so a file that calls it without `exit` goes on to run its cases.
+  It throws when assertions have already run:
+  a file is either skipped or run.
+- `Complete-TestRun` and `Skip-TestRun` empty the count,
+  so files run one after another in one session
+  count only their own cases.
+- The count is kept for the whole process
+  and shared by all its runspaces.
+  A `ForEach-Object -Parallel` block imports the module itself,
+  and its cases are counted with the rest.
+  Removing or importing the module again keeps the count.
+
+## Errors
+
+A failed assertion is not an error: it is counted and printed, as above.
+
+A call that is refused, such as `Assert-That` given a number, `Assert-Equal` without `-Actual`, `Assert-Throws` with an empty `-MessageLike`, `Use-SplitLocation` with a folder that does not exist, or `Skip-TestRun` after an assertion, throws. `-ErrorAction SilentlyContinue` and `Ignore` do not skip the throw, and it ends the script unless the caller catches it with `try` and `catch`.
+
+## Name collisions
+
+Another module may export a command with the same name as one of this module's, and the last one imported wins. Call it module-qualified (`TaffarelJr.TestKit\<Command>`) or import this module with `-Prefix`.
+
+<!-- Public URIs (alphabetical) -->
+
+[powershell-modules]: https://github.com/TaffarelJr/powershell-modules
