@@ -1,6 +1,6 @@
 <!-- Generated from the module when a release is published. Do not edit. -->
 
-Clears the count of each tag you give, or every count.
+Clears the count of each tag you give.
 
 ## Syntax
 
@@ -10,17 +10,19 @@ Clear-Tally [[-Tag] <string[]>] [<CommonParameters>]
 
 ## Description
 
-With no tag, clears every counter, the default counter included. With tags, clears only those: the counters are independent, so clearing A does not lower B, whatever was added under both. Names are not case-sensitive, so clearing aBC clears Abc, and the tag (untagged) clears the default counter. Clearing a tag nothing was added under changes nothing and is not an error.
+Clears only the tags you give: the counters are independent, so clearing A does not lower B, whatever was added under both. Names are not case-sensitive, so clearing aBC clears Abc, and the tag (untagged) clears the default counter. Clearing a tag nothing was added under changes nothing and is not an error.
+
+A call with no tag is refused, because there is no way to clear every counter. The counts are kept for the whole process and shared by every runspace, so a clear of everything would also wipe the counters other code in the process is keeping. They end with the process.
 
 ## Examples
 
 ### Example 1
 
 ```powershell
-Clear-Tally
+Clear-Tally -Tag A, B
 ```
 
-Clears every counter, so a script that needs to start from zero can begin here.
+Clears the counters of A and B, so a script that needs them to start from zero can begin here.
 
 ### Example 2
 
@@ -30,11 +32,20 @@ Clear-Tally -Tag 'run 42:passed', 'run 42:failed'
 
 Clears the two counters of run 42.
 
+### Example 3
+
+```powershell
+Get-Tally | Where-Object Name -Like 'run 42:*' |
+    ForEach-Object { Clear-Tally -Tag $_.Name }
+```
+
+Clears every counter of run 42, however many there are.
+
 ## Parameters
 
 ### -Tag
 
-The tags to clear: one line each, with no space at either end. A null, empty or blank tag is refused rather than taken to mean every counter, so a variable that turned out empty cannot clear everything. Omit it to clear every counter.
+The tags to clear: one line each, with no space at either end. At least one is required. A null, empty or blank tag, or an empty list, is refused, so a variable that turned out empty cannot clear anything by accident.
 
 - **Type:** `String[]`
 - **Required:** no

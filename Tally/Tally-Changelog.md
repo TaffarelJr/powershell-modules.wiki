@@ -2,6 +2,12 @@
 
 All notable changes to this module are documented here, in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.2.0] - 2026-12-20
+
+### ✨ Added
+
+- 💥 **Breaking:** Require a tag to clear a counter
+
 ## [0.1.1] - 2026-12-19
 
 Documentation and maintenance updates.

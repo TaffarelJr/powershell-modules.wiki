@@ -37,7 +37,7 @@ Reads a text file with its encoding and line ending, and writes text back in the
 
 Tagged counters for PowerShell scripts: add to the count of each tag you choose, read every count as a name and a value to sort, total, show or hand to another process, or clear them.
 
-`TaffarelJr.Tally` · [0.1.1](https://www.powershellgallery.com/packages/TaffarelJr.Tally/0.1.1) · 3 commands · [Changelog](Tally-Changelog)
+`TaffarelJr.Tally` · [0.2.0](https://www.powershellgallery.com/packages/TaffarelJr.Tally/0.2.0) · 3 commands · [Changelog](Tally-Changelog)
 
 ## About these pages
 
