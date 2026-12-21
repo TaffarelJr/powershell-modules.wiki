@@ -21,6 +21,11 @@ flowchart RL
     m_ProcessInvocation["ProcessInvocation"]
     m_Tally["Tally"]
     m_TestKit["TestKit"]
+    m_TestRunner["TestRunner"]
+
+    m_TestRunner -->|depends on| m_ConsoleOutput
+    m_TestRunner -->|depends on| m_ProcessInvocation
+    m_TestRunner -->|depends on| m_Tally
 ```
 
 ### [ConsoleOutput](ConsoleOutput)
@@ -52,6 +57,12 @@ Tagged counters for PowerShell scripts: add to the count of each tag you choose,
 A small test kit for PowerShell test files written as plain scripts rather than Pester blocks: assertions that are counted and printed, a pass and fail count that becomes the file's exit code, and a way to skip a file on purpose.
 
 `TaffarelJr.TestKit` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.TestKit/0.1.0) · 9 commands · [Changelog](TestKit-Changelog)
+
+### [TestRunner](TestRunner)
+
+Runs a folder of PowerShell test files that report through TaffarelJr.TestKit, each in a process of its own and several at once, stops a file that runs too long, and shows every file's result as it ends followed by the totals.
+
+`TaffarelJr.TestRunner` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.TestRunner/0.1.0) · 1 command · [Changelog](TestRunner-Changelog)
 
 ## About these pages
 
