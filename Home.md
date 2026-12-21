@@ -19,6 +19,7 @@ flowchart RL
     m_ConsoleOutput["ConsoleOutput"]
     m_FileText["FileText"]
     m_ProcessInvocation["ProcessInvocation"]
+    m_RequiredModules["RequiredModules"]
     m_Tally["Tally"]
     m_TestKit["TestKit"]
     m_TestRunner["TestRunner"]
@@ -45,6 +46,12 @@ Reads a text file with its encoding and line ending, and writes text back in the
 Runs external commands such as git with their output captured, optionally with an environment of their own and a time limit, throwing a clear error when one fails or returning the outcome instead, and hides URL credentials and secret values in what a message could leak.
 
 `TaffarelJr.ProcessInvocation` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.ProcessInvocation/0.1.0) · 4 commands · [Changelog](ProcessInvocation-Changelog)
+
+### [RequiredModules](RequiredModules)
+
+Declares the PowerShell Gallery modules a script needs in a small manifest of its own, then checks them, installs what is missing or too old without a prompt, updates them to the newest version, and imports them, on a developer's machine and in CI alike.
+
+`TaffarelJr.RequiredModules` · [0.1.0](https://www.powershellgallery.com/packages/TaffarelJr.RequiredModules/0.1.0) · 6 commands · [Changelog](RequiredModules-Changelog)
 
 ### [Tally](Tally)
 

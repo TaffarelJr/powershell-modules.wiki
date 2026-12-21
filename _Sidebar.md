@@ -7,6 +7,7 @@
 - [ConsoleOutput](ConsoleOutput)
 - [FileText](FileText)
 - [ProcessInvocation](ProcessInvocation)
+- [RequiredModules](RequiredModules)
 - [Tally](Tally)
 - [TestKit](TestKit)
 - [TestRunner](TestRunner)
